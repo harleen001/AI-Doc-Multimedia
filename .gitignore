@@ -1,0 +1,29 @@
+# Python
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+.Python
+*.egg-info/
+dist/
+.venv/
+venv/
+env/
+
+# Backend runtime data
+backend/qa_app.db
+backend/uploads/*
+!backend/uploads/.gitkeep
+backend/faiss_indexes/*
+!backend/faiss_indexes/.gitkeep
+backend/.env
+
+# Frontend
+frontend/node_modules/
+frontend/dist/
+frontend/.vite/
+
+# General
+.DS_Store
+*.log
+.env

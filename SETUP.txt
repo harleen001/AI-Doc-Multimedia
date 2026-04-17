@@ -1,0 +1,67 @@
+QUERIFY AI — Local Setup Guide
+================================
+
+BACKEND (Python / FastAPI)
+--------------------------
+1. Go into the backend folder:
+   cd backend
+
+2. Create a virtual environment:
+   python -m venv venv
+   source venv/bin/activate        (Windows: venv\Scripts\activate)
+
+3. Install dependencies:
+   pip install -r requirements.txt
+
+4. Copy environment config:
+   cp .env.example .env
+   (then open .env and add your GROQ_API_KEY)
+
+5. Create the SQLite database:
+   sqlite3 qa_app.db < schema.sql
+
+   OR just run the server — SQLAlchemy will auto-create tables on first start.
+
+6. Start the backend:
+   python start.py
+   (or: uvicorn app.main:app --reload --port 8000)
+
+   API docs available at: http://localhost:8000/api/docs
+
+
+FRONTEND (React / Vite)
+-----------------------
+1. Go into the frontend folder:
+   cd frontend
+
+2. Install dependencies:
+   npm install
+   (or: pnpm install / yarn install)
+
+3. Start the dev server:
+   npm run dev
+
+   App available at: http://localhost:5173
+
+
+AI PROVIDERS
+------------
+The app works without any API key (returns document excerpts as answers).
+
+For full AI-powered Q&A, add one of these to backend/.env:
+
+  GROQ_API_KEY=gsk_...        <- recommended, free tier at console.groq.com
+  OPENAI_API_KEY=sk-...       <- alternative
+
+Groq is checked first. If neither is set, it falls back to raw excerpts.
+
+
+DATABASE OPTIONS
+----------------
+Default: SQLite (no setup needed, file stored at backend/qa_app.db)
+
+To use PostgreSQL instead, edit backend/.env:
+  DATABASE_URL=postgresql://user:password@localhost:5432/querify_ai
+
+Then create the database and run schema.sql against it:
+  psql -d querify_ai -f schema.sql
